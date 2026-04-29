@@ -1,6 +1,6 @@
 import { Menu, X } from "lucide-react";
 import { Button } from "./Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -9,10 +9,20 @@ const navLinks = [
   { href: "#testimonials", label: "Testimonials" },
 ];
 export default function Navbar() {
-  const [isMobileMenuOpen , SetIsMobileMenuOpen] = useState(false)
+  const [isMobileMenuOpen , SetIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  // Handle scroll to add shadow to navbar
+  useEffect(()=>{
+    const handleScroll= ()=> {
+      setIsScrolled(window.scrollY > 50)
+
+    }
+    window.addEventListener("scroll",handleScroll)
+    return ()=> window.removeEventListener("scroll",handleScroll)
+  },[])
   return (
-    <header className="fixed top-0 right-0 left-0 bg-transparent py-5">
-      <nav className="container mx-auto py-6 flex items-center justify-between">
+    <header className={`fixed top-0 right-0 left-0 transition-all duration-500 ${isScrolled ?"glass-strong py-0" :"bg-transparent py-2"}  z-50`}>
+      <nav className="container mx-auto py-4 flex items-center justify-between">
         <a
           href="#"
           className="text-xl font-bold tracking-tight hover:text-primary"
