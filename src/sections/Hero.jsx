@@ -123,7 +123,7 @@ export default function Hero() {
                 </div>
                 {/* stats badge */}
                 <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-deley-500">
-                  <p className="text-xl font-bold text-primary">Frontend</p>
+                  <p className="text-xl font-bold text-primary">React</p>
                   <p className="text-lg font-semibold text-muted-foreground">
                     Developer
                   </p>

@@ -62,12 +62,13 @@ export default function Navbar() {
             <a
               href={link.href}
               key={index}
+              onClick={()=>SetIsMobileMenuOpen(false)}
               className="px-4 py-2 text-lg text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
             >
               {link.label}
             </a>
           ))}
-         <Button>
+         <Button onClick={()=>SetIsMobileMenuOpen(false)}>
             Contact Me
           </Button>
         </div>
