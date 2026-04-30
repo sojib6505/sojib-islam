@@ -2,7 +2,7 @@ import ecoBanglaImg from "../assets/projects/eco_bangla.png";
 import dragonNewsImg from "../assets/projects/dragon_news.png";
 import e_commerce from "../assets/projects/e-commerce.png";
 import { ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaServer } from "react-icons/fa";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 
 const projects = [
@@ -74,6 +74,11 @@ export default function Projects() {
                      <a href={project.github} className="p-3 rounded-full glass hover:bg-primary/50 hover:text-primary-foreground transition-all">
                         <FaGithub size={20}/>
                     </a>
+                    {project.github2 && 
+                      <a href={project.github2} className="p-3 rounded-full glass hover:bg-primary/50 hover:text-primary-foreground transition-all">
+                        <FaServer size={20}/>
+                    </a>
+                    }
                 </div>
                 {/* content */}
                 <div className="p-6 space-y-4">
