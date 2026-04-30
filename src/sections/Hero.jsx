@@ -1,4 +1,4 @@
-import { ArrowRight, Download,ChevronDown } from "lucide-react";
+import { ArrowRight, Download, ChevronDown } from "lucide-react";
 import { Button } from "../components/Button";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 import { BsGithub, BsInstagram, BsLinkedin } from "react-icons/bs";
@@ -33,7 +33,7 @@ export default function Hero() {
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {[...Array(20)].map((_, index) => (
             <div
-            key={index}
+              key={index}
               className="absolute w-1.5 h-1.5 rounded-full opacity-60"
               style={{
                 backgroundColor: "#20B2A6",
@@ -76,7 +76,14 @@ export default function Hero() {
             </div>
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4 animate-fade-in animation-deley-300">
-              <Button size="lg">
+              <Button
+                onClick={() => {
+                  document.getElementById("contact")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+                size="lg"
+              >
                 Contact Me <ArrowRight size={20} />{" "}
               </Button>
               <AnimatedBorderButton>
@@ -87,9 +94,15 @@ export default function Hero() {
             <div className="flex items-center gap-4 animate-fade-in animation-deley-400">
               <span className="text-sm text-muted-foreground">Follow me: </span>
               {[
-                { icon: BsLinkedin, href: "https://www.linkedin.com/in/md-sojib-islam-b80a80271" },
+                {
+                  icon: BsLinkedin,
+                  href: "https://www.linkedin.com/in/md-sojib-islam-b80a80271",
+                },
                 { icon: BsGithub, href: "https://github.com/sojib6505" },
-                { icon: BsInstagram, href: "https://www.instagram.com/sojib.dev.26/" },
+                {
+                  icon: BsInstagram,
+                  href: "https://www.instagram.com/sojib.dev.26/",
+                },
               ].map((socila, idx) => (
                 <a
                   key={idx}
