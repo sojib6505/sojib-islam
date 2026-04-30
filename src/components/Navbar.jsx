@@ -6,28 +6,29 @@ const navLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
-  { href: "#testimonials", label: "Testimonials" },
+  // { href: "#testimonials", label: "Testimonials" },
 ];
 export default function Navbar() {
-  const [isMobileMenuOpen , SetIsMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, SetIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   // Handle scroll to add shadow to navbar
-  useEffect(()=>{
-    const handleScroll= ()=> {
-      setIsScrolled(window.scrollY > 50)
-
-    }
-    window.addEventListener("scroll",handleScroll)
-    return ()=> window.removeEventListener("scroll",handleScroll)
-  },[])
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   return (
-    <header className={`fixed top-0 right-0 left-0 transition-all duration-500 ${isScrolled ?"glass-strong py-0" :"bg-transparent py-2"}  z-50`}>
+    <header
+      className={`fixed top-0 right-0 left-0 transition-all duration-500 ${isScrolled ? "glass-strong py-0" : "bg-transparent py-2"}  z-50`}
+    >
       <nav className="container mx-auto py-4 flex items-center justify-between">
         <a
           href="#"
           className="text-xl font-bold tracking-tight hover:text-primary"
         >
-          Sojib<span className="text-primary">.</span>
+          Sojib Islam<span className="text-primary">.</span>
         </a>
         {/* Desktop Nav */}
         <div>
@@ -45,35 +46,51 @@ export default function Navbar() {
         </div>
         {/* CTA button */}
         <div>
-          <Button className="hidden md:block" size="sm">
+          <Button className="hidden md:block" size="sm" 
+             onClick={() => {
+                document.getElementById("contact")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
+          >
             Contact Me
           </Button>
           {/* mobail menu button */}
-          <button className="md:hidden p-2 text-foreground cursor-pointer" onClick={()=>SetIsMobileMenuOpen((prev)=> !prev) }>
-           {isMobileMenuOpen ? <X/> :  <Menu />}
+          <button
+            className="md:hidden p-2 text-foreground cursor-pointer"
+            onClick={() => SetIsMobileMenuOpen((prev) => !prev)}
+          >
+            {isMobileMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
       </nav>
       {/* Mobail menu */}
-      {isMobileMenuOpen && 
+      {isMobileMenuOpen && (
         <div className="md:hidden glass-strong animate-fade-in">
-        <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-          {navLinks.map((link, index) => (
-            <a
-              href={link.href}
-              key={index}
-              onClick={()=>SetIsMobileMenuOpen(false)}
-              className="px-4 py-2 text-lg text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
+          <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
+            {navLinks.map((link, index) => (
+              <a
+                href={link.href}
+                key={index}
+                onClick={() => SetIsMobileMenuOpen(false)}
+                className="px-4 py-2 text-lg text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
+              >
+                {link.label}
+              </a>
+            ))}
+            <Button
+              onClick={() => {
+                SetIsMobileMenuOpen(false);
+                document.getElementById("contact")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
             >
-              {link.label}
-            </a>
-          ))}
-         <Button onClick={()=>SetIsMobileMenuOpen(false)}>
-            Contact Me
-          </Button>
+              Contact Me
+            </Button>
+          </div>
         </div>
-      </div>
-      }
+      )}
     </header>
   );
 }
